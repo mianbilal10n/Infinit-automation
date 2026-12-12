@@ -7,7 +7,9 @@ export type AppRoute =
   | '/local-seo'
   | '/ai-automation'
   | '/portfolio'
-  | '/contact';
+  | '/contact'
+  | '/services'
+  | '/404';
 
 const VALID_ROUTES = new Set<string>([
   '/',
@@ -17,6 +19,7 @@ const VALID_ROUTES = new Set<string>([
   '/ai-automation',
   '/portfolio',
   '/contact',
+  '/services',
 ]);
 
 function normalizePath(rawPath: string): AppRoute {
@@ -25,7 +28,7 @@ function normalizePath(rawPath: string): AppRoute {
   if (VALID_ROUTES.has(trimmed)) {
     return trimmed as AppRoute;
   }
-  return '/';
+  return '/404';
 }
 
 interface RouterContextValue {
