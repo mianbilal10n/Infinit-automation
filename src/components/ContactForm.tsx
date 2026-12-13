@@ -1,6 +1,6 @@
 import { CheckCircle2, MessageCircle, Send } from 'lucide-react';
 import React, { useState } from 'react';
-import { getWhatsAppHref, siteConfig } from '../config/siteConfig';
+import { getWhatsAppHref, siteConfig, trackWhatsAppClick } from '../config/siteConfig';
 
 interface ContactFormProps {
   defaultService?: string;
@@ -121,6 +121,7 @@ export function ContactForm({ defaultService = 'Business Website Development' }:
             href={summaryUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('contact_form_submitted')}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534] whitespace-nowrap"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -268,6 +269,7 @@ export function ContactForm({ defaultService = 'Business Website Development' }:
           )}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick('contact_form_direct')}
           className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E8E4DC] bg-[#FAF8F3] px-5 py-3 text-sm font-semibold text-[#202020] transition-colors hover:bg-[#F6F4EF] whitespace-nowrap"
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />

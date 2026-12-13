@@ -1,5 +1,5 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
 import { Link } from '../utils/router';
 
 interface FinalCtaSectionProps {
@@ -25,6 +25,7 @@ export function FinalCtaSection({ whatsappMessage }: FinalCtaSectionProps) {
             href={getWhatsAppHref(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('final_cta')}
             className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#333333] whitespace-nowrap sm:w-auto"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

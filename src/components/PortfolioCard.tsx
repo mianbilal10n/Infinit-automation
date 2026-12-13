@@ -17,14 +17,20 @@ export function PortfolioCard({ project, onSelect }: PortfolioCardProps) {
         style={{ backgroundColor: project.accentTone }}
       >
         {project.image && !imageError ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+          <picture>
+            {project.webpImage && <source srcSet={project.webpImage} type="image/webp" />}
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              width={1200}
+              height={896}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setImageError(true)}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </picture>
         ) : (
           /* Clean architectural browser mockup for concepts without raster asset */
           <div className="flex h-full w-full flex-col justify-between p-5 sm:p-6">

@@ -1,7 +1,8 @@
 import { Clock, Globe, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ContactForm } from '../components/ContactForm';
-import { getWhatsAppHref, siteConfig } from '../config/siteConfig';
+import { getWhatsAppHref, siteConfig, trackWhatsAppClick } from '../config/siteConfig';
+import { Link } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
 export function ContactPage() {
@@ -32,9 +33,28 @@ export function ContactPage() {
               Start a Conversation About Your Business
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#555555]">
-              Tell us what your business needs—whether it is a new company website, local SEO
-              improvements, or practical WhatsApp and CRM automation. All project proposals are
-              prepared clearly in PKR.
+              Tell us what your business needs—whether it is{' '}
+              <Link
+                to="/website-development"
+                className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                business website development
+              </Link>
+              ,{' '}
+              <Link
+                to="/local-seo"
+                className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                local SEO services
+              </Link>
+              , or practical{' '}
+              <Link
+                to="/ai-automation"
+                className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                WhatsApp and AI automation
+              </Link>
+              . All project proposals are prepared clearly in PKR.
             </p>
           </div>
 
@@ -82,6 +102,7 @@ export function ContactPage() {
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackWhatsAppClick('contact_sidebar')}
                           className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#166534] whitespace-nowrap"
                         >
                           <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

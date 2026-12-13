@@ -2,7 +2,6 @@ import {
   ArrowRight,
   Bot,
   Check,
-  ChevronDown,
   Globe,
   Layout,
   MessageCircle,
@@ -10,10 +9,11 @@ import {
   Workflow,
 } from 'lucide-react';
 import { useState } from 'react';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { FinalCtaSection } from '../components/FinalCtaSection';
 import { PortfolioCard } from '../components/PortfolioCard';
 import { ProjectModal } from '../components/ProjectModal';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
 import {
   homeFaqs,
   homeServices,
@@ -47,7 +47,6 @@ function ServiceIcon({ name }: { name: ServiceSummary['iconName'] }) {
 
 export function HomePage() {
   const [selectedProject, setSelectedProject] = useState<PortfolioConcept | null>(null);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [heroImgError, setHeroImgError] = useState(false);
 
   usePageSeo({
@@ -86,6 +85,7 @@ export function HomePage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('home_hero')}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#333333] whitespace-nowrap sm:w-auto"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -106,13 +106,23 @@ export function HomePage() {
         <div className="mx-auto mt-12 max-w-6xl px-4 sm:mt-14 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl border border-[#E8E4DC] bg-white p-2 sm:p-3">
             {!heroImgError ? (
-              <img
-                src="/src/assets/images/hero_devices_showcase_1797074473949.jpg"
-                alt="Custom responsive business website designed by Infinit Automation displayed across laptop, tablet, and smartphone screens"
-                referrerPolicy="no-referrer"
-                onError={() => setHeroImgError(true)}
-                className="aspect-[16/9] w-full rounded-xl object-cover"
-              />
+              <picture>
+                <source
+                  srcSet="/src/assets/images/hero_devices_showcase_1797074473949.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="/src/assets/images/hero_devices_showcase_1797074473949.jpg"
+                  alt="Custom responsive business website designed by Infinit Automation in Faisalabad displayed across desktop, tablet, and mobile screens"
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgError(true)}
+                  className="aspect-[16/9] w-full rounded-xl object-cover"
+                />
+              </picture>
             ) : (
               <div className="flex aspect-[16/9] w-full flex-col items-center justify-center rounded-xl bg-[#F6F4EF] p-8 text-center">
                 <Globe className="h-10 w-10 text-[#202020]" aria-hidden="true" />
@@ -219,6 +229,7 @@ export function HomePage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('home_services')}
               className="inline-flex items-center gap-2 self-start rounded-lg bg-[#202020] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap md:self-auto"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -434,6 +445,20 @@ export function HomePage() {
                   <span>AI &amp; WhatsApp Automation</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
+                <Link
+                  to="/about"
+                  className="flex items-center justify-between rounded-lg border border-[#E8E4DC] bg-white px-4 py-3 text-sm font-medium text-[#202020] transition-colors hover:bg-[#FAF8F3]"
+                >
+                  <span>About Infinit Automation</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="flex items-center justify-between rounded-lg border border-[#E8E4DC] bg-white px-4 py-3 text-sm font-medium text-[#202020] transition-colors hover:bg-[#FAF8F3]"
+                >
+                  <span>Request a Proposal</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -441,50 +466,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 8: FAQ */}
-      <section className="border-t border-[#E8E4DC] bg-[#FAF8F3] py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-xs font-medium tracking-wide text-[#777777]">
-              Frequently Asked Questions
-            </p>
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#202020] sm:text-4xl [text-wrap:balance]">
-              Clear Answers Before We Begin
-            </h2>
-          </div>
-
-          <div className="mt-12 divide-y divide-[#E8E4DC] rounded-xl border border-[#E8E4DC] bg-white">
-            {homeFaqs.map((faq, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div key={faq.question} className="px-6 py-5">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${idx}`}
-                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202020]"
-                  >
-                    <span className="font-display text-base font-semibold text-[#202020]">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#555555] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div id={`faq-panel-${idx}`} className="mt-3 pr-8 text-sm leading-relaxed text-[#555555]">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <FaqAccordion items={homeFaqs} />
 
       {/* SECTION 9: FINAL CTA */}
       <FinalCtaSection />

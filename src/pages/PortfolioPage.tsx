@@ -4,8 +4,9 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { FinalCtaSection } from '../components/FinalCtaSection';
 import { PortfolioCard } from '../components/PortfolioCard';
 import { ProjectModal } from '../components/ProjectModal';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
 import { portfolioConcepts, type PortfolioConcept } from '../data/agencyData';
+import { Link } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
 type FilterCategory =
@@ -72,6 +73,7 @@ export function PortfolioPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('portfolio_hero')}
               className="inline-flex items-center gap-2 self-start rounded-lg bg-[#202020] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap lg:self-auto"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -120,11 +122,24 @@ export function PortfolioPage() {
             ))}
           </div>
 
-          <p className="mt-10 rounded-xl border border-[#E8E4DC] bg-[#FAF8F3] p-5 text-xs leading-relaxed text-[#555555]">
-            Transparency note: All showcases above are internal Infinit Automation demonstration
-            concepts created to illustrate layout quality, industry fit, and enquiry workflows.
-            Every client project is designed around your own brand, content, and business goals.
-          </p>
+          <div className="mt-10 rounded-xl border border-[#E8E4DC] bg-[#FAF8F3] p-5 text-xs leading-relaxed text-[#555555]">
+            <p>
+              Transparency note: All showcases above are internal Infinit Automation demonstration
+              concepts created to illustrate layout quality, industry fit, and enquiry workflows.
+              Every client project is designed around your own brand, content, and business goals.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-4 font-semibold text-[#202020]">
+              <Link
+                to="/website-development"
+                className="underline underline-offset-4 hover:text-[#555555]"
+              >
+                Explore Website Development Services
+              </Link>
+              <Link to="/contact" className="underline underline-offset-4 hover:text-[#555555]">
+                Request a Custom Proposal
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

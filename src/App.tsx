@@ -14,8 +14,16 @@ import { LocalSeoPage } from './pages/LocalSeoPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { WebsiteDevelopmentPage } from './pages/WebsiteDevelopmentPage';
 import { Link, RouterProvider, useRouter } from './utils/router';
+import { usePageSeo } from './utils/seo';
 
 function NotFoundView() {
+  usePageSeo({
+    title: '404 — Page Not Found | Infinit Automation',
+    description: 'The requested page could not be found on Infinit Automation.',
+    path: '/404',
+    noindex: true,
+  });
+
   return (
     <section className="bg-[#FAF8F3] py-24 sm:py-32">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">

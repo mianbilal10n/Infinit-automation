@@ -1,6 +1,6 @@
 import { Check, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
 import type { PortfolioConcept } from '../data/agencyData';
 
 interface ProjectModalProps {
@@ -61,13 +61,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {project.image && !imageError && (
           <div className="mt-5 overflow-hidden rounded-lg border border-[#E8E4DC] bg-white">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              referrerPolicy="no-referrer"
-              onError={() => setImageError(true)}
-              className="aspect-[4/3] w-full object-cover"
-            />
+            <picture>
+              {project.webpImage && <source srcSet={project.webpImage} type="image/webp" />}
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={1200}
+                height={896}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => setImageError(true)}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </picture>
           </div>
         )}
 
@@ -105,6 +111,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick(`project_modal_${project.id}`)}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202020] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

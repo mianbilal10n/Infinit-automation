@@ -36,3 +36,16 @@ export function getWhatsAppHref(
   }
   return `https://api.whatsapp.com/send?text=${encodedText}`;
 }
+
+export function trackWhatsAppClick(sourceLocation: string): void {
+  if (!siteConfig.ga4MeasurementId || typeof window === 'undefined') {
+    return;
+  }
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag === 'function') {
+    gtag('event', 'whatsapp_enquiry_click', {
+      event_category: 'conversion',
+      event_label: sourceLocation,
+    });
+  }
+}

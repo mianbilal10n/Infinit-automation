@@ -1,8 +1,10 @@
 import { Check, Globe, MessageCircle, Server, ShieldCheck, Smartphone, Wrench } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { FinalCtaSection } from '../components/FinalCtaSection';
-import { getWhatsAppHref } from '../config/siteConfig';
-import { Link } from '../utils/router';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
+import { WEBSITE_DEV_FAQS } from '../data/seoRoutes';
+import { Link, useRouter } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
 const DELIVERABLES = [
@@ -45,23 +47,17 @@ const DELIVERABLES = [
 ];
 
 export function WebsiteDevelopmentPage() {
+  const { currentPath } = useRouter();
   const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Website Development', path: '/website-development' },
   ];
 
   usePageSeo({
-    title: 'Website Development Faisalabad | Business Website Design Pakistan – Infinit Automation',
-    description:
-      'Professional website development in Faisalabad and across Pakistan. Custom responsive business websites, domain setup, WhatsApp integration, and technical SEO foundations.',
-    path: '/website-development',
+    path: currentPath,
+    canonicalPath: '/website-development',
     breadcrumbs,
-    serviceSchema: {
-      name: 'Business Website Development & Custom Website Design',
-      description:
-        'Responsive business website design, custom domain setup, hosting configuration, WhatsApp integration, and technical SEO foundations in Faisalabad and across Pakistan.',
-      serviceType: 'Website Development',
-    },
+    faqItems: WEBSITE_DEV_FAQS,
   });
 
   return (
@@ -94,6 +90,7 @@ export function WebsiteDevelopmentPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('website_dev_hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -156,12 +153,20 @@ export function WebsiteDevelopmentPage() {
                 Whether you run a contracting firm, interior studio, cleaning service, educational
                 institute, or retail brand,{' '}
                 <strong className="font-semibold text-[#202020]">
-                  Business Website Development in Pakistan
+                  Business Website Development in Faisalabad and across Pakistan
                 </strong>{' '}
-                should never feel overwhelming. We guide you from initial page planning through
-                copy structure, custom layout design, domain connection, and post-launch support.
+                should prioritize clarity, mobile speed, and visitor-to-enquiry conversion. As a
+                dedicated{' '}
+                <strong className="font-semibold text-[#202020]">
+                  Website Development Company in Faisalabad
+                </strong>
+                , we guide you from page architecture and{' '}
+                <strong className="font-semibold text-[#202020]">
+                  Custom Website Design in Faisalabad
+                </strong>{' '}
+                through domain connection and post-launch support.
               </p>
-              <div className="mt-6 flex flex-wrap gap-4 text-sm">
+              <div className="mt-6 flex flex-wrap gap-5 text-sm">
                 <Link
                   to="/local-seo"
                   className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
@@ -169,10 +174,16 @@ export function WebsiteDevelopmentPage() {
                   Explore Local SEO Services
                 </Link>
                 <Link
-                  to="/ai-automation"
+                  to="/portfolio"
                   className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
                 >
-                  Explore AI &amp; WhatsApp Automation
+                  Browse Website Concepts
+                </Link>
+                <Link
+                  to="/contact"
+                  className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  Request a Website Quote
                 </Link>
               </div>
             </div>
@@ -198,6 +209,12 @@ export function WebsiteDevelopmentPage() {
           </div>
         </div>
       </section>
+
+      <FaqAccordion
+        items={WEBSITE_DEV_FAQS}
+        heading="Website Development Questions"
+        backgroundClass="bg-white"
+      />
 
       <FinalCtaSection whatsappMessage="Hello Infinit Automation, I want to discuss a Business Website Development project." />
     </>

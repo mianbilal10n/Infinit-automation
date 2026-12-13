@@ -1,15 +1,17 @@
 import { Bell, Bot, CheckCircle2, MessageCircle, RefreshCw, Users, Workflow } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { FinalCtaSection } from '../components/FinalCtaSection';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
+import { AI_AUTOMATION_FAQS } from '../data/seoRoutes';
 import { Link } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
 const AUTOMATION_PILLARS = [
   {
-    title: 'AI Customer Communication',
+    title: 'AI Chatbots & Customer Communication',
     description:
-      'Respond clearly to common customer questions about services, operating scope, and next steps without keeping prospects waiting.',
+      'Practical AI chatbot solutions that answer common service questions, collect contact details, and guide customers cleanly without keeping prospects waiting.',
     icon: Bot,
   },
   {
@@ -51,17 +53,9 @@ export function AiAutomationPage() {
   ];
 
   usePageSeo({
-    title: 'AI Automation Services Pakistan | WhatsApp & CRM Workflows – Infinit Automation',
-    description:
-      'Practical AI automation, lead qualification, CRM workflows, automated follow-ups, and WhatsApp Business integration for growing businesses in Faisalabad and Pakistan.',
     path: '/ai-automation',
     breadcrumbs,
-    serviceSchema: {
-      name: 'AI Automation & Business Workflow Integration',
-      description:
-        'AI customer communication, lead qualification, CRM workflows, automated follow-ups, appointment reminders, and WhatsApp automation for SMEs in Pakistan.',
-      serviceType: 'AI & Business Automation Services',
-    },
+    faqItems: AI_AUTOMATION_FAQS,
   });
 
   return (
@@ -90,6 +84,7 @@ export function AiAutomationPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('ai_automation_hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -162,14 +157,34 @@ export function AiAutomationPage() {
                 <h2 className="font-display text-xl font-semibold">Connected to Your Website</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#555555]">
-                We connect your website enquiry forms, WhatsApp Business entry points, and lead
-                tracking workflow cleanly so your team spends less time copying messages manually and
-                more time closing qualified business.
+                We connect your{' '}
+                <Link
+                  to="/website-development"
+                  className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  business website enquiry forms
+                </Link>
+                , WhatsApp Business entry points, and lead tracking workflow cleanly so your team
+                spends less time copying messages manually and more time serving qualified business
+                across Faisalabad and Pakistan.{' '}
+                <Link
+                  to="/contact"
+                  className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  Request an automation consultation
+                </Link>
+                .
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      <FaqAccordion
+        items={AI_AUTOMATION_FAQS}
+        heading="AI &amp; WhatsApp Automation Questions"
+        backgroundClass="bg-white"
+      />
 
       <FinalCtaSection whatsappMessage="Hello Infinit Automation, I want to automate lead capture and WhatsApp follow-ups for my business." />
     </>

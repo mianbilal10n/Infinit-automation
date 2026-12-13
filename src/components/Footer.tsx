@@ -1,5 +1,5 @@
 import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
-import { getWhatsAppHref, siteConfig } from '../config/siteConfig';
+import { getWhatsAppHref, siteConfig, trackWhatsAppClick } from '../config/siteConfig';
 import { Link } from '../utils/router';
 
 export function Footer() {
@@ -115,6 +115,7 @@ export function Footer() {
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('footer')}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#202020] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />

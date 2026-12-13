@@ -1,6 +1,6 @@
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { useState } from 'react';
-import { getWhatsAppHref, siteConfig } from '../config/siteConfig';
+import { getWhatsAppHref, siteConfig, trackWhatsAppClick } from '../config/siteConfig';
 import { Link, useRouter } from '../utils/router';
 
 const NAV_LINKS = [
@@ -70,6 +70,7 @@ export function Navbar() {
             href={getWhatsAppHref()}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('navbar_desktop')}
             className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#202020] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#333333] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#202020] focus-visible:ring-offset-2"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -137,7 +138,10 @@ export function Navbar() {
               href={getWhatsAppHref()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                trackWhatsAppClick('navbar_mobile');
+                setMobileOpen(false);
+              }}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#202020] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#333333]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />

@@ -2,8 +2,8 @@ import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { FinalCtaSection } from '../components/FinalCtaSection';
-import { getWhatsAppHref } from '../config/siteConfig';
-import { whyChoosePoints } from '../data/agencyData';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
+import { targetIndustries, whyChoosePoints } from '../data/agencyData';
 import { Link } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
@@ -49,6 +49,7 @@ export function AboutPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('about_hero')}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -67,13 +68,22 @@ export function AboutPage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[#E8E4DC] bg-white p-2">
                 {!studioImgError ? (
-                  <img
-                    src="/src/assets/images/agency_studio_workspace_1797074473898.jpg"
-                    alt="Infinit Automation digital agency workspace and collaborative planning environment"
-                    referrerPolicy="no-referrer"
-                    onError={() => setStudioImgError(true)}
-                    className="aspect-[16/9] w-full rounded-xl object-cover"
-                  />
+                  <picture>
+                    <source
+                      srcSet="/src/assets/images/agency_studio_workspace_1797074473898.webp"
+                      type="image/webp"
+                    />
+                    <img
+                      src="/src/assets/images/agency_studio_workspace_1797074473898.jpg"
+                      alt="Infinit Automation digital agency workspace in Faisalabad for website planning and automation design"
+                      width={1376}
+                      height={768}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setStudioImgError(true)}
+                      className="aspect-[16/9] w-full rounded-xl object-cover"
+                    />
+                  </picture>
                 ) : (
                   <div className="flex aspect-[16/9] w-full items-center justify-center rounded-xl bg-[#F6F4EF] p-8 text-center">
                     <p className="font-display text-lg font-semibold text-[#202020]">
@@ -134,9 +144,29 @@ export function AboutPage() {
               <p className="mt-3 text-sm leading-relaxed text-[#555555]">
                 We start by understanding your customers and the questions they ask before making
                 an enquiry. From there, we build responsive, fast-loading pages with structured
-                service explanations, clean typography, local SEO fundamentals, and prominent
-                WhatsApp and contact pathways.
+                service explanations, clean typography,{' '}
+                <Link
+                  to="/local-seo"
+                  className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  local SEO foundations
+                </Link>
+                , and prominent WhatsApp and contact pathways.
               </p>
+              <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
+                <Link
+                  to="/website-development"
+                  className="text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  Website Development Services
+                </Link>
+                <Link
+                  to="/portfolio"
+                  className="text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  Explore Design Concepts
+                </Link>
+              </div>
             </div>
 
             <div className="rounded-xl border border-[#E8E4DC] bg-white p-7 sm:p-8">
@@ -146,10 +176,35 @@ export function AboutPage() {
               <p className="mt-3 text-sm leading-relaxed text-[#555555]">
                 Automation only works when it feels natural to your team and customers. We focus on
                 practical integrations—qualifying incoming enquiries, organizing leads cleanly,
-                sending timely appointment reminders, and streamlining WhatsApp follow-ups without
-                disrupting how you already serve clients.
+                sending timely appointment reminders, and streamlining{' '}
+                <Link
+                  to="/ai-automation"
+                  className="font-medium text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  AI and WhatsApp automation workflows
+                </Link>{' '}
+                without disrupting how you already serve clients.
               </p>
+              <div className="mt-4 text-xs font-semibold">
+                <Link
+                  to="/contact"
+                  className="text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+                >
+                  Discuss Your Business Requirements
+                </Link>
+              </div>
             </div>
+          </div>
+
+          <div className="mt-8 rounded-xl border border-[#E8E4DC] bg-white p-7 sm:p-8">
+            <h2 className="font-display text-xl font-semibold text-[#202020]">
+              Industries We Serve in Faisalabad &amp; Across Pakistan
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#555555]">
+              Our agency works primarily with small and medium-sized service and commercial
+              businesses, including {targetIndustries.join(', ')}, as well as international clients
+              seeking dependable web development and automation support.
+            </p>
           </div>
         </div>
       </section>

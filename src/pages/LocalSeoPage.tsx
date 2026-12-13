@@ -1,7 +1,9 @@
 import { Check, Compass, FileSearch, Globe, MapPin, MessageCircle, Search } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { FinalCtaSection } from '../components/FinalCtaSection';
-import { getWhatsAppHref } from '../config/siteConfig';
+import { getWhatsAppHref, trackWhatsAppClick } from '../config/siteConfig';
+import { LOCAL_SEO_FAQS } from '../data/seoRoutes';
 import { Link } from '../utils/router';
 import { usePageSeo } from '../utils/seo';
 
@@ -51,17 +53,9 @@ export function LocalSeoPage() {
   ];
 
   usePageSeo({
-    title: 'Local SEO Faisalabad | SEO Services for Local Businesses – Infinit Automation',
-    description:
-      'Practical Local SEO services in Faisalabad and Pakistan. Technical SEO foundations, local keyword alignment, on-page optimization, and Search Console readiness.',
     path: '/local-seo',
     breadcrumbs,
-    serviceSchema: {
-      name: 'Local SEO Services in Faisalabad & Pakistan',
-      description:
-        'Technical SEO foundations, local keyword research, on-page optimization, Google Business Profile guidance, and Search Console setup for local businesses.',
-      serviceType: 'Local SEO Services',
-    },
+    faqItems: LOCAL_SEO_FAQS,
   });
 
   return (
@@ -92,6 +86,7 @@ export function LocalSeoPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('local_seo_hero')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#202020] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333333] whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -156,13 +151,42 @@ export function LocalSeoPage() {
               <strong className="font-semibold text-[#202020]">
                 Local Business SEO Pakistan
               </strong>{' '}
-              work ensures your website avoids technical obstacles, communicates your Faisalabad
-              service areas clearly without keyword stuffing, and is fully prepared for Google Search
-              Console indexing and Google Analytics tracking.
+              and{' '}
+              <strong className="font-semibold text-[#202020]">
+                Google Business Profile Optimization in Faisalabad
+              </strong>{' '}
+              work ensures your website avoids technical obstacles, clarifies service areas honestly
+              for eligible businesses, and supports ongoing Search Console and analytics monitoring.
             </p>
+            <div className="mt-6 flex flex-wrap gap-5 border-t border-[#E8E4DC] pt-5 text-sm">
+              <Link
+                to="/website-development"
+                className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                Website Development Services
+              </Link>
+              <Link
+                to="/ai-automation"
+                className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                AI &amp; WhatsApp Automation
+              </Link>
+              <Link
+                to="/contact"
+                className="font-semibold text-[#202020] underline underline-offset-4 hover:text-[#555555]"
+              >
+                Contact Our SEO Team
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      <FaqAccordion
+        items={LOCAL_SEO_FAQS}
+        heading="Local SEO Questions"
+        backgroundClass="bg-white"
+      />
 
       <FinalCtaSection whatsappMessage="Hello Infinit Automation, I want to learn more about Local SEO Services in Faisalabad." />
     </>
